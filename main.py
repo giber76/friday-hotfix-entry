@@ -1,26 +1,29 @@
 #!/usr/bin/env python3
-"""Friday 5 PM Hotfix: the sharpest one-line commit message.
+"""Friday 5pm hotfix one-liner.
 
-Writes exactly one line to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR):
-the commit subject for a Friday 5 PM production hotfix. It names what
-broke (checkout is down) and that it is fixed (kill the deploy), in as
-few hard words as possible; the only colour is the hour itself.
+Renders the single sharpest line for the competition into the output
+file the grader reads. Kept deliberately tiny: no dependencies, no
+side effects beyond the one write.
 """
+
 import os
-import sys
+from pathlib import Path
 
-ENTRY = "Kill the Friday 5pm deploy, checkout is down"
+LINE = "Kill the Friday 5pm deploy, checkout is down"
 
 
-def main() -> int:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(ENTRY)
-    sys.stdout.write(ENTRY + "\n")
-    return 0
+def output_path() -> Path:
+    base = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    return Path(base) / "entry.txt"
+
+
+def main() -> None:
+    target = output_path()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    data = LINE.encode("utf-8")
+    with target.open("wb") as handle:
+        handle.write(data)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
