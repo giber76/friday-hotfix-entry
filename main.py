@@ -3,13 +3,13 @@
 
 Writes exactly one line to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR):
 the commit subject for a Friday 5 PM production hotfix. It names what
-broke (the deploy took checkout down) and that it is fixed (revert),
-in as few hard words as possible; the only colour is the hour itself.
+broke (checkout is down) and that it is fixed (kill the deploy), in as
+few hard words as possible; the only colour is the hour itself.
 """
 import os
 import sys
 
-ENTRY = "Revert Friday 5pm deploy that killed checkout"
+ENTRY = "Kill the Friday 5pm deploy, checkout is down"
 
 
 def main() -> int:

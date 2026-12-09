@@ -1,1 +1,1 @@
-Revert Friday 5pm deploy that killed checkout
+Kill the Friday 5pm deploy, checkout is down

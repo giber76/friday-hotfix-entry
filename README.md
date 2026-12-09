@@ -9,10 +9,10 @@ commit message for a Friday 5 PM production hotfix.
 
 ## The entry
 
-> Revert Friday 5pm deploy that killed checkout
+> Kill the Friday 5pm deploy, checkout is down
 
-It names what broke (the Friday 5pm deploy took checkout down) and that it
-is fixed (revert), in as few hard words as possible. The only colour is the
+It names what broke (checkout is down) and that it is fixed (kill the
+Friday 5pm deploy), in as few hard words as possible. The only colour is the
 hour itself: Friday, 5pm, the deploy that should never have gone out.
 
 ## Run
@@ -22,4 +22,4 @@ python3 main.py
 ```
 
 Writes the line to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt`),
-with no trailing newline — exactly one line, 45 characters, UTF-8.
+with no trailing newline — exactly one line, 44 characters, UTF-8.
